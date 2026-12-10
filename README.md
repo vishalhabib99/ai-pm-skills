@@ -53,6 +53,8 @@ The skill walks through six steps:
 
 A "don't build" backed by evidence is a result, not a failure. It goes on a "declined on purpose" list so the same idea doesn't get argued over from scratch next quarter.
 
+**Used for real:** I've run it on 30 of my own ideas so far. 4 were built (one later parked), 1 changed what a product reports, and 25 were stopped, each against a bar set before checking. Both decision logs are public: [part 1](https://github.com/vishalhabib99/ai-pm-portfolio/blob/main/memos/2026-10-what-i-decided-not-to-build.md) (6 ideas) and [part 2](https://github.com/vishalhabib99/ai-pm-portfolio/blob/main/memos/2026-12-decision-log-part-2.md) (24 ideas).
+
 ### Example run
 
 Prompt: *"Add a check to [mcp-doctor](https://github.com/vishalhabib99/mcp-doctor) that flags MCP servers whose tool names aren't snake_case."* Run with Claude Sonnet on 2026-09-22 and lightly trimmed. I spot-checked the evidence; the full, untrimmed record is in [`examples/`](examples/snake-case-tool-names.md).
