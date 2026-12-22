@@ -103,7 +103,7 @@ When results come back, report them against the gates exactly as set. A failed g
 
 ## Worked example
 
-From a [practice project](https://github.com/vishalhabib99/ai-pm-portfolio/tree/main/prototypes/ticket-triage-rag) (a sample PRD and prototype, not a shipped product): a support-ticket triage assistant that classifies tickets and drafts replies.
+From a [practice project](https://github.com/vishalhabib99/ai-product-manager-portfolio/tree/main/prototypes/ticket-triage-rag) (a sample PRD and prototype, not a shipped product): a support-ticket triage assistant that classifies tickets and drafts replies.
 
 - **Worst error:** a confident, wrong draft reply. So the gate was **≥95% precision on high-confidence predictions**, alongside ≥90% overall accuracy, set in the PRD before any code.
 - **Deliberate negatives:** 2 of the 10 test tickets ("company history", "student discounts") matched no category and should have fallen through to a human.

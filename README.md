@@ -53,7 +53,7 @@ The skill walks through six steps:
 
 A "don't build" backed by evidence is a result, not a failure. It goes on a "declined on purpose" list so the same idea doesn't get argued over from scratch next quarter.
 
-**Used for real:** I've run it on 30 of my own ideas so far. 4 were built (one later parked), 1 changed what a product reports, and 25 were stopped, each against a bar set before checking. Both decision logs are public: [part 1](https://github.com/vishalhabib99/ai-pm-portfolio/blob/main/memos/2026-10-what-i-decided-not-to-build.md) (6 ideas) and [part 2](https://github.com/vishalhabib99/ai-pm-portfolio/blob/main/memos/2026-12-decision-log-part-2.md) (24 ideas).
+**Used for real:** I've run it on 30 of my own ideas so far. 4 were built (one later parked), 1 changed what a product reports, and 25 were stopped, each against a bar set before checking. Both decision logs are public: [part 1](https://github.com/vishalhabib99/ai-product-manager-portfolio/blob/main/memos/2026-10-what-i-decided-not-to-build.md) (6 ideas) and [part 2](https://github.com/vishalhabib99/ai-product-manager-portfolio/blob/main/memos/2026-12-decision-log-part-2.md) (24 ideas).
 
 ### Example run
 
@@ -92,11 +92,11 @@ The skill:
 
 ### What it's based on
 
-A [practice triage prototype](https://github.com/vishalhabib99/ai-pm-portfolio/tree/main/prototypes/ticket-triage-rag) set its bar in the PRD before any code: ≥95% precision on confident predictions, because a confident wrong reply is the costly error. The test set included two off-topic tickets on purpose. The cheap baseline scored **60% and failed the gate**: both off-topic tickets were confidently matched to `billing`. The first three sample tickets had all looked fine by eye. Only the deliberate negatives caught it.
+A [practice triage prototype](https://github.com/vishalhabib99/ai-product-manager-portfolio/tree/main/prototypes/ticket-triage-rag) set its bar in the PRD before any code: ≥95% precision on confident predictions, because a confident wrong reply is the costly error. The test set included two off-topic tickets on purpose. The cheap baseline scored **60% and failed the gate**: both off-topic tickets were confidently matched to `billing`. The first three sample tickets had all looked fine by eye. Only the deliberate negatives caught it.
 
 ### Example run
 
-Run against a harder input, the PRD for a tool that [scores whether an AI agent can be trusted](https://github.com/vishalhabib99/ai-pm-portfolio/blob/main/prds/2026-09-agent-outcome-trust-score.md), so the thing being evaluated is itself an evaluator. The skill noticed that and split the test set in two: tasks for the agent, and human-labeled transcripts to check the scorer against. With only one person labeling, it proposed a blind re-label later instead of claiming a two-labeler agreement rate. Its main gate: **≥95% precision on "success" verdicts**, because a scorer that approves a failed run is the exact problem the tool exists to fix. Full plan in [`examples/`](examples/eval-plan-agent-outcome-trust-score.md).
+Run against a harder input, the PRD for a tool that [scores whether an AI agent can be trusted](https://github.com/vishalhabib99/ai-product-manager-portfolio/blob/main/prds/2026-09-agent-outcome-trust-score.md), so the thing being evaluated is itself an evaluator. The skill noticed that and split the test set in two: tasks for the agent, and human-labeled transcripts to check the scorer against. With only one person labeling, it proposed a blind re-label later instead of claiming a two-labeler agreement rate. Its main gate: **≥95% precision on "success" verdicts**, because a scorer that approves a failed run is the exact problem the tool exists to fix. Full plan in [`examples/`](examples/eval-plan-agent-outcome-trust-score.md).
 
 ## `/agent-trust-review`
 
@@ -110,7 +110,7 @@ It ends with two coverage numbers, against what the team chose to own and agains
 
 ### Example run
 
-Run against the [ticket-triage practice prototype](https://github.com/vishalhabib99/ai-pm-portfolio/tree/main/prototypes/ticket-triage-rag) and its PRD. The skill ran the prototype's own eval and found that the low-confidence "route to a human" check doesn't catch off-topic tickets: both scored above the 0.08 threshold (0.182 and 0.112) and got confidently wrong drafts. Result: 3 covered, 3 declined on purpose, 9 genuinely missing, and a plain "not safe to ship". It isn't flawless: the coverage line has an arithmetic slip, and it counts that escalation check as covered even though its own top gap shows the check fails. Full output, with what I checked by hand, in [`examples/`](examples/agent-trust-review-ticket-triage.md).
+Run against the [ticket-triage practice prototype](https://github.com/vishalhabib99/ai-product-manager-portfolio/tree/main/prototypes/ticket-triage-rag) and its PRD. The skill ran the prototype's own eval and found that the low-confidence "route to a human" check doesn't catch off-topic tickets: both scored above the 0.08 threshold (0.182 and 0.112) and got confidently wrong drafts. Result: 3 covered, 3 declined on purpose, 9 genuinely missing, and a plain "not safe to ship". It isn't flawless: the coverage line has an arithmetic slip, and it counts that escalation check as covered even though its own top gap shows the check fails. Full output, with what I checked by hand, in [`examples/`](examples/agent-trust-review-ticket-triage.md).
 
 ## Tested, including a failure
 

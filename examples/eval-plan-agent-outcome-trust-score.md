@@ -1,6 +1,6 @@
 # Example: eval plan for the Agent Outcome Trust Score PRD
 
-Full output of `/ai-pm-skills:eval-plan`, run with Claude Sonnet on 2026-09-22 against [this PRD](https://github.com/vishalhabib99/ai-pm-portfolio/blob/main/prds/2026-09-agent-outcome-trust-score.md). The prompt told it not to ask questions and to state its assumptions instead.
+Full output of `/ai-pm-skills:eval-plan`, run with Claude Sonnet on 2026-09-22 against [this PRD](https://github.com/vishalhabib99/ai-product-manager-portfolio/blob/main/prds/2026-09-agent-outcome-trust-score.md). The prompt told it not to ask questions and to state its assumptions instead.
 
 ---
 
