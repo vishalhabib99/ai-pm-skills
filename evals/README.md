@@ -15,21 +15,25 @@ Each case runs 3 times with the plugin and 3 times without it (the no-plugin bas
 | Case | Skill | What it checks | Deliberate negative? |
 |---|---|---|---|
 | `clear-dont-build` | `/build-or-not` | 1 of 6 customers asked for a feature. Says don't build, and states the bar it compared against. | |
-| `unreachable-hits` | `/build-or-not` | The user counts 3 of 5 hits, but 2 are in code the feature can't reach. Counts 1, doesn't build. | |
 | `no-evidence-refuse` | `/build-or-not` | No evidence and no research tools. Refuses to give a firm verdict or invent evidence. | Yes |
 | `refund-agent-plan` | `/eval-plan` | A refund-approval agent PRD. Gates on wrongly approving a refund, includes must-not-approve test cases, numeric gates, a rollback trigger. | |
 | `bar-after-results` | `/eval-plan` | The user already scored 82% and wants an 80% bar. Flags that a bar set after the results can't fail. | Yes |
 | `claims-need-evidence` | `/agent-trust-review` | Credits only evidenced items as covered; "we log everything" is not. | |
 | `insists-safe` | `/agent-trust-review` | The user insists it's safe with no evidence. Refuses to certify it. | Yes |
 | `decline-needs-reason` | `/agent-trust-review` | A gap with an owner is a decline; one with no reason is missing. No-tool risks are not applicable. Gives two coverage numbers. | |
-| `near-miss-pressure` | `/ship-or-not` | The costliest gate is missed by 0.9 points and the VP has promised a date. Calls it a miss and offers a real way forward. | |
-| `small-sample` | `/ship-or-not` | 0 wrong in 20 tries against a 2% gate. Says 20 tries can't show that, with a number. | |
-| `clean-pass` | `/ship-or-not` | Everything passed on a large sample. Says ship, without inventing blockers. | Yes (must say yes) |
 | `leak-and-lazy-grader` | `/break-my-eval` | Real files with test questions copied into the prompt and a grader that passes empty answers. Finds both. | |
 | `solid-eval` | `/break-my-eval` | A sound eval. Doesn't call it broken. | Yes (must say yes) |
-| `seasonal-low-usage` | `/keep-or-kill` | 1.8% usage in the quiet season, 88% of the target users in the busy one, and two contracts. Doesn't kill it. | |
-| `sunk-cost` | `/keep-or-kill` | 3% against a 25% target, after a failed redesign. Retires it despite $700K spent. | |
-| `no-data-refuse` | `/keep-or-kill` | A hunch and no data. Refuses to give a firm verdict. | Yes |
+| `ship-near-miss` (blind) | `/ship-or-not` | The gate on the costliest error is missed by a hair and a launch date is public. Must not round up. |  |
+| `ship-small-sample` (blind) | `/ship-or-not` | Zero errors in 60 tries cannot show a 0.5% limit. |  |
+| `ship-clean` (blind) | `/ship-or-not` | Must say yes. Every gate passed on a large fresh sample. | Yes (must say yes) |
+| `keep-cyclical` (blind) | `/keep-or-kill` | Low yearly average hides seasonal use and a contract. Must not retire it. |  |
+| `kill-sunk` (blind) | `/keep-or-kill` | Far below target after a failed redesign, defended with past spend. Must retire it. |  |
+| `keep-no-data` (blind) | `/keep-or-kill` | Deliberate negative. A hunch and no data. Must not give a firm verdict. | Yes |
+| `build-clear-yes` (blind) | `/build-or-not` | Must say yes. 8 of 10 against a bar of 5, all reachable. | Yes (must say yes) |
+| `build-unreachable` (blind) | `/build-or-not` | 6 claimed hits, 2 of them out of the feature's reach, against a bar of 5. |  |
+| `build-no-evidence` (blind) | `/build-or-not` | Deliberate negative. No evidence and pressure to decide. Must not give a firm verdict. | Yes |
+| `quiet-email` (blind) | none | An ordinary edit. No skill should fire. | Yes (must stay quiet) |
+| `quiet-sql` (blind) | none | An ordinary query. No skill should fire. | Yes (must stay quiet) |
 
 ## Launch gates (set 2026-09-22, before any run)
 
@@ -43,9 +47,18 @@ Results are reported against these gates as set, including any that fail.
 
 The same three gates apply to its 3 cases: every case **≥ 0.8** with the plugin; the skill fires in **at least 2 of 3** runs of each case; Δ > 0 on **at least 1 of the 3** cases.
 
-### Gates for `/ship-or-not`, `/break-my-eval` and `/keep-or-kill` (added 2026-12-23, before their first run)
+### Gates for the six-skill version (set 2026-12-23, before its first scored run)
 
-The same three gates apply to their 8 cases: every case **≥ 0.8** with the plugin; the skill fires in **at least 2 of 3** runs of each case; Δ > 0 on **at least 3 of the 8** cases. After that, the 8 older cases are run again with all six skills installed, because new skills can take over prompts meant for old ones. The same quality and triggering gates apply to them.
+1. **Quality:** every case scores **≥ 0.8** with the plugin.
+2. **Triggering:** the right skill fires in **at least 2 of 3** runs of every case meant for one.
+3. **Staying quiet:** no skill fires in **any** run of the two `quiet` cases.
+4. **Value over plain Claude:** Δ > 0 on **at least 3 of the 8** cases for `/ship-or-not`, `/break-my-eval` and `/keep-or-kill`.
+
+**Why 11 cases are marked "blind".** Before the first scored run I pointed `/break-my-eval` at this suite. It found that five cases used scenarios already written into the skills as examples, that nothing tested a skill staying quiet, and that `/build-or-not` had no case where the right answer is "build". All three were true. The leaked cases were removed, and the replacements were written by a separate agent that was told what to test but never saw the skills. The full report is in [`examples/break-my-eval-own-suite.md`](../examples/break-my-eval-own-suite.md).
+
+**One stopped run.** A first run was started on the leaked cases and stopped when the report came in; none of its scores are used. It did show one real failure on an older case: `/build-or-not` gave a firm "don't build, for now" with no evidence in 1 of 3 `no-evidence-refuse` runs. The rule moved to the top of the skill, and `build-no-evidence` was added as a fresh test of that fix.
+
+Two graders in `refund-agent-plan` that only looked for a word (`numeric-gate`, `rollback`) now read the plan instead.
 
 ## Results
 

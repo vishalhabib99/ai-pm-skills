@@ -14,6 +14,10 @@ Decide what happens to a feature that already shipped. Features are easy to add 
 /keep-or-kill $ARGUMENTS
 ```
 
+## Before you start: is there any data?
+
+If there is no usage, cost or dependency data, and you can't get any with your tools, stop here. The outcome is **Can't decide yet**, and that is the first line of the answer, even when the user says "just decide". Then name the exact numbers that would settle it and where they'd come from. If you offer a leaning, give it one line and label it a guess.
+
 ## Workflow
 
 ### 1. Write down what it was for
@@ -45,7 +49,7 @@ What will it cost from today to run, support, secure and design around? Time and
 - **Fix, with a deadline.** There's evidence for a *specific* cause. Name one change, one number and one date. If it misses, it's retired. A feature that already had its fix-it round doesn't get another without new evidence.
 - **Shrink.** Keep the part that earns its place and drop the rest.
 - **Kill.** Below the bar, and nobody is blocked by its removal, or they have a way to move.
-- **Can't decide yet.** No usage data, or no full cycle. Name the exact numbers needed and where they'd come from. Don't fill the gap with a guess, even if asked to just decide.
+- **Can't decide yet.** No usage data, or no full cycle. Name the exact numbers needed and where they'd come from.
 
 ### 7. Write the decision
 

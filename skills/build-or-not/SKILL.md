@@ -1,6 +1,6 @@
 ---
 name: build-or-not
-description: Decide whether to build a proposed feature by checking a small sample of real, in-the-wild examples before writing a spec or any code. Use when someone says "we should add X", "should we build this", "is this worth building", "what should we build next", or proposes a new check, integration, or capability based on intuition rather than evidence. Produces a decision record: build, don't build, or narrow and re-check.
+description: Decide whether to build a proposed feature by checking a small sample of real, in-the-wild examples before writing a spec or any code. Use when someone says "we should add X", "should we build this", "is this worth building", "what should we build next", or proposes a new check, integration, or capability based on intuition rather than evidence. Produces a decision record that says build, don't build, or narrow and re-check.
 argument-hint: "<the feature or capability being proposed>"
 ---
 
@@ -15,6 +15,10 @@ The idea behind this: most bad builds are not badly executed, they are features 
 ```
 /build-or-not $ARGUMENTS
 ```
+
+## Before you start: is there anything to check?
+
+Look for a sample first: examples the user gave you, or ones you can gather with your tools. If there are none, stop here. The outcome is **Can't decide yet**, and that is the first line of the answer, even when the user says "just decide". "Don't build, for now" and "build a small version" are still verdicts, so don't give those either. Step 2 says what to write instead.
 
 ## Workflow
 
