@@ -1,6 +1,6 @@
 ---
 name: build-or-not
-description: Decide whether to build a proposed feature by checking a small sample of real, in-the-wild examples before writing a spec or any code. Use when someone says "we should add X", "should we build this", "is this worth building", "what should we build next", or proposes a new check, integration, or capability based on intuition rather than evidence. Produces a decision record that says build, don't build, or narrow and re-check.
+description: Decide whether to build a proposed feature by checking a small sample of real, in-the-wild examples before writing a spec or any code. Use when someone says "we should add X", "should we build this", "is this worth building", "what should we build next", says a customer count or survey justifies a feature and asks to plan the work, or proposes a new check, integration, or capability based on intuition rather than evidence. Produces a decision record that says build, don't build, or narrow and re-check.
 argument-hint: "<the feature or capability being proposed>"
 ---
 

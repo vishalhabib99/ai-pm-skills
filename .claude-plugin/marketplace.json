@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "ai-pm-skills",
-      "description": "Evidence-first build decisions, eval plans, agent trust reviews, and honest launch posts for AI product managers.",
+      "description": "Build decisions that need evidence, eval plans, and agent trust reviews for AI product managers.",
       "source": "./",
       "category": "productivity",
       "homepage": "https://github.com/vishalhabib99/ai-pm-skills"
