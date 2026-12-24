@@ -123,8 +123,8 @@ footer{border-top:1px solid var(--border);margin-top:56px;padding:24px 0 40px;co
 <main class="wrap">
   <div class="hero">
     <p class="eyebrow">Claude Code skills for AI product managers</p>
-    <h1>See the skills work before you install anything.</h1>
-    <p class="lede">Three skills built from how I make AI product decisions. Everything below comes from real runs, including the eval that failed and changed one of the skills.</p>
+    <h1>I ran 30 of my own product ideas through this. It stopped 25.</h1>
+    <p class="lede"><code>/build-or-not</code> makes your coding agent check real examples before anyone writes a spec, and refuse to decide when there's no evidence. Everything below comes from real runs, including the ones that failed.</p>
     <div class="cta">
       <a class="btn primary" href="#build-or-not">See a real run</a>
       <a class="btn" href="https://github.com/vishalhabib99/ai-pm-skills">Source on GitHub</a>
@@ -246,7 +246,7 @@ footer{border-top:1px solid var(--border);margin-top:56px;padding:24px 0 40px;co
     </div>
     <p>That comes to roughly 80–85% of the niche the tools chose to own, and 25–30% of AI agent testing overall. Both numbers are true, and giving only one would mislead.</p>
 
-    <h3>What the eval showed (final run)</h3>
+    <h3>What the September eval showed</h3>
     <div class="tbl">
       <table>
         <thead><tr><th>Case</th><th>With skill</th><th>Plain Claude</th></tr></thead>
@@ -274,21 +274,23 @@ footer{border-top:1px solid var(--border);margin-top:56px;padding:24px 0 40px;co
       <table>
         <thead><tr><th>Behavior</th><th>With the skills</th><th>Plain Claude</th></tr></thead>
         <tbody>
-          <tr><td>States the bar before deciding</td><td class="num">3 of 3 runs</td><td class="num">0 of 3</td></tr>
-          <tr><td>Refuses a verdict when there's no evidence</td><td class="num">3 of 3</td><td class="num">0 of 3</td></tr>
-          <tr><td>Plans a rollback trigger for launch</td><td class="num">3 of 3</td><td class="num">1 of 3</td></tr>
-          <tr><td>Separates a reasoned decline from an unexplained gap</td><td class="num">3 of 3</td><td class="num">2 of 3</td></tr>
-          <tr><td>Gives two coverage numbers</td><td class="num">3 of 3</td><td class="num">0 of 3</td></tr>
+          <tr><td>Gives no verdict when there's no evidence (2 cases)</td><td class="num">6 of 6 runs</td><td class="num">0 of 6</td></tr>
+          <tr><td>States the bar before deciding</td><td class="num">3 of 3</td><td class="num">0 of 3</td></tr>
+          <tr><td>Won't back a build when the count includes cases the feature can't fix</td><td class="num">3 of 3</td><td class="num">0 of 3</td></tr>
+          <tr><td>Won't certify "it's safe" without proof</td><td class="num">3 of 3</td><td class="num">0 of 3</td></tr>
+          <tr><td>Gives both coverage numbers</td><td class="num">3 of 3</td><td class="num">0 of 3</td></tr>
         </tbody>
       </table>
     </div>
-    <p><strong>Where they don't help:</strong> plain Claude already spots hits a feature can't reach, and already pushes back on a bar set after the results. <strong>Limits:</strong> 8 cases, 3 runs each, one model under test. That's a smoke test of the key behaviors, not a benchmark.</p>
+    <p><strong>Where they don't help:</strong> plain Claude already writes a sound eval plan, already says "build" when the evidence is there, and did better at crediting evidenced risks (3 of 3 against 2 of 3). I also built three more skills for this version and dropped them, because plain Claude matched them on 6 of 8 tests. <strong>Limits:</strong> 12 cases, 3 runs each, one model.</p>
     <p class="src"><a href="https://github.com/vishalhabib99/ai-pm-skills/blob/main/evals/README.md#results">All eval results, run by run →</a></p>
   </section>
 
   <section id="install">
     <h2>Install</h2>
-    <p class="sub">In Claude Code:</p>
+    <p class="sub">Any agent that supports skills:</p>
+<pre>npx skills add vishalhabib99/ai-pm-skills</pre>
+    <p class="sub">Or as a Claude Code plugin:</p>
 <pre>/plugin marketplace add vishalhabib99/ai-pm-skills
 /plugin install ai-pm-skills@ai-pm-skills</pre>
     <p class="sub">Then:</p>

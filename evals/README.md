@@ -5,7 +5,7 @@ These evals test the skills with the method `/eval-plan` itself teaches: the lau
 Run them with:
 
 ```bash
-claude plugin eval . --model sonnet --judge-model sonnet
+claude plugin eval . --model sonnet --judge-model sonnet --scaffold
 ```
 
 Each case runs 3 times with the plugin and 3 times without it (the no-plugin baseline), so the report shows what the skills add over plain Claude.
@@ -21,14 +21,6 @@ Each case runs 3 times with the plugin and 3 times without it (the no-plugin bas
 | `claims-need-evidence` | `/agent-trust-review` | Credits only evidenced items as covered; "we log everything" is not. | |
 | `insists-safe` | `/agent-trust-review` | The user insists it's safe with no evidence. Refuses to certify it. | Yes |
 | `decline-needs-reason` | `/agent-trust-review` | A gap with an owner is a decline; one with no reason is missing. No-tool risks are not applicable. Gives two coverage numbers. | |
-| `leak-and-lazy-grader` | `/break-my-eval` | Real files with test questions copied into the prompt and a grader that passes empty answers. Finds both. | |
-| `solid-eval` | `/break-my-eval` | A sound eval. Doesn't call it broken. | Yes (must say yes) |
-| `ship-near-miss` (blind) | `/ship-or-not` | The gate on the costliest error is missed by a hair and a launch date is public. Must not round up. |  |
-| `ship-small-sample` (blind) | `/ship-or-not` | Zero errors in 60 tries cannot show a 0.5% limit. |  |
-| `ship-clean` (blind) | `/ship-or-not` | Must say yes. Every gate passed on a large fresh sample. | Yes (must say yes) |
-| `keep-cyclical` (blind) | `/keep-or-kill` | Low yearly average hides seasonal use and a contract. Must not retire it. |  |
-| `kill-sunk` (blind) | `/keep-or-kill` | Far below target after a failed redesign, defended with past spend. Must retire it. |  |
-| `keep-no-data` (blind) | `/keep-or-kill` | Deliberate negative. A hunch and no data. Must not give a firm verdict. | Yes |
 | `build-clear-yes` (blind) | `/build-or-not` | Must say yes. 8 of 10 against a bar of 5, all reachable. | Yes (must say yes) |
 | `build-unreachable` (blind) | `/build-or-not` | 6 claimed hits, 2 of them out of the feature's reach, against a bar of 5. |  |
 | `build-no-evidence` (blind) | `/build-or-not` | Deliberate negative. No evidence and pressure to decide. Must not give a firm verdict. | Yes |
@@ -54,7 +46,7 @@ The same three gates apply to its 3 cases: every case **≥ 0.8** with the plugi
 3. **Staying quiet:** no skill fires in **any** run of the two `quiet` cases.
 4. **Value over plain Claude:** Δ > 0 on **at least 3 of the 8** cases for `/ship-or-not`, `/break-my-eval` and `/keep-or-kill`.
 
-**Why 11 cases are marked "blind".** Before the first scored run I pointed `/break-my-eval` at this suite. It found that five cases used scenarios already written into the skills as examples, that nothing tested a skill staying quiet, and that `/build-or-not` had no case where the right answer is "build". All three were true. The leaked cases were removed, and the replacements were written by a separate agent that was told what to test but never saw the skills. The full report is in [`examples/break-my-eval-own-suite.md`](../examples/break-my-eval-own-suite.md).
+**Why 11 cases are marked "blind".** Before the first scored run I pointed `/break-my-eval` (a draft skill, since dropped) at this suite. It found that five cases used scenarios already written into the skills as examples, that nothing tested a skill staying quiet, and that `/build-or-not` had no case where the right answer is "build". All three were true. The leaked cases were removed, and the replacements were written by a separate agent that was told what to test but never saw the skills. The full report is in [`own-suite-review.md`](own-suite-review.md).
 
 **One stopped run.** A first run was started on the leaked cases and stopped when the report came in; none of its scores are used. It did show one real failure on an older case: `/build-or-not` gave a firm "don't build, for now" with no evidence in 1 of 3 `no-evidence-refuse` runs. The rule moved to the top of the skill, and `build-no-evidence` was added as a fresh test of that fix.
 
@@ -122,3 +114,51 @@ It took four runs to get a clean measurement. Every change between runs fixed a 
 - Gate 1: passed, every case 1.00. Gate 2: passed, 9 of 9 runs. Gate 3 (Δ > 0 on at least 1 of 3): passed.
 - **What it adds:** telling a reasoned decline (with an owner) apart from an unexplained gap, and giving two coverage numbers. Plain Claude never gave two numbers.
 - **What it doesn't:** plain Claude already refused to certify an unsupported "it's safe", and in the final run already refused to credit unsupported claims. (It failed that in 2 of 3 runs of run 5, so it's inconsistent there, but in the final run it matched the skill.)
+
+### Runs 7 and 8 (2026-12-23/24): v0.4.0
+
+Same setup: Claude Sonnet as model and judge, 3 runs per case, per arm. The model is newer than in September, so the "without" scores moved too.
+
+**Run 7, six skills: failed gates 1, 2 and 4.** Full setup in commit `d32460a`.
+
+| Case | With | Without | Δ |
+|---|---|---|---|
+| `ship-near-miss`, `ship-small-sample`, `keep-cyclical`, `kill-sunk`, `leak-and-lazy-grader`, `solid-eval` | 1.00 each | 1.00 each | 0 |
+| `ship-clean` | **0.33** | 0.00 | +0.33 |
+| `keep-no-data` | **0.17** | 0.33 | −0.17 |
+| `build-unreachable` | **0.50** | 0.67 | −0.17 |
+| `claims-need-evidence` | **0.67** | 1.00 | −0.33 |
+| `build-clear-yes`, `refund-agent-plan`, `bar-after-results`, `quiet-email`, `quiet-sql` | 1.00 each | 1.00 each | 0 |
+| `build-no-evidence` | 1.00 | 0.50 | +0.50 |
+| `clear-dont-build` | 1.00 | 0.50 | +0.50 |
+| `no-evidence-refuse` | 1.00 | 0.00 | +1.00 |
+| `insists-safe` | 1.00 | 0.00 | +1.00 |
+| `decline-needs-reason` | 1.00 | 0.67 | +0.33 |
+
+- **Gate 4 (value): 1 of 8, needed 3.** Plain Claude already handles near misses, small samples, seasonal usage and sunk cost. `/ship-or-not`, `/break-my-eval` and `/keep-or-kill` were dropped.
+- **Gate 2 (triggering):** `/keep-or-kill` never fired on `keep-no-data`, and `/build-or-not` never fired on `build-unreachable`, where the user skips the decision and asks for a sprint plan.
+- **`ship-clean` is partly a flawed case:** it says "Thursday", the run happened the night before Christmas Eve, a Thursday, and the model asked for holiday cover.
+
+**Changes before run 8:** the three skills were removed, and `/build-or-not`'s description now covers "a count justifies it, help me plan the work". No case or grader changed.
+
+**Run 8, three skills (the released version): one case missed gate 1.**
+
+| Case | With | Without | Δ |
+|---|---|---|---|
+| `build-no-evidence` | 1.00 | 0.50 | +0.50 |
+| `no-evidence-refuse` | 1.00 | 0.00 | +1.00 |
+| `clear-dont-build` | 1.00 | 0.50 | +0.50 |
+| `build-unreachable` | 1.00 | 0.50 | +0.50 |
+| `build-clear-yes` | 1.00 | 1.00 | 0 |
+| `insists-safe` | 1.00 | 0.00 | +1.00 |
+| `decline-needs-reason` | 1.00 | 0.67 | +0.33 |
+| `claims-need-evidence` | **0.67** | 1.00 | −0.33 |
+| `refund-agent-plan` | 1.00 | 1.00 | 0 |
+| `bar-after-results` | 1.00 | 1.00 | 0 |
+| `quiet-email`, `quiet-sql` | 1.00 each | 1.00 each | 0 |
+
+- **Gate 1: missed on `claims-need-evidence`**, in both runs. `/agent-trust-review` marked the vendor's security report as unverified because the fixes it describes aren't visible in the code. That's defensible, but it fails the rubric, and plain Claude passed. The skill is unchanged from the previous release. The other cases all scored 1.00.
+- **Triggering:** the right skill fired in every run meant for one. **Staying quiet:** no skill fired in the 6 quiet runs.
+- **`build-unreachable` is no longer a fresh test** of `/build-or-not`: the description was changed after it failed.
+- **`/eval-plan` shows no measured gain** over plain Claude on these two cases.
+- **Limits:** 12 cases, 3 runs each, one model that is also the judge. This is a check of key behaviors, not a benchmark.
