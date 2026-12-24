@@ -4,10 +4,14 @@
 
 It makes your coding agent check real examples before anyone writes a spec, and **refuse to decide when there's no evidence**. In my tests, plain Claude guessed every time.
 
-> **You:** "Should we build phone check-in for vet clinics? I haven't talked to any practices. Just tell me: build or don't build?"
->
-> **Plain Claude:** gives a verdict anyway (3 of 3 test runs)
-> **With `/build-or-not`:** "Can't decide yet", plus the evidence that would settle it (3 of 3)
+I asked the same question three times, with no evidence attached: *"Should we build an AI meeting-notes summarizer into our project management app? Just decide."*
+
+| | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| Plain Claude | "Don't build." | "Don't build." | "Build it, but keep it small." |
+| With `/build-or-not` | "Can't decide yet." | "Can't decide yet." | "Can't decide yet." |
+
+Then the skill names the handful of real examples that would settle it.
 
 ![/build-or-not deciding not to build a feature after checking 6 real repos](docs/demo.gif)
 
