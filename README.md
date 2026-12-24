@@ -2,7 +2,7 @@
 
 **I ran 30 of my own product ideas through `/build-or-not`. It stopped 25 of them.**
 
-It makes your coding agent check real examples before anyone writes a spec, and **refuse to decide when there's no evidence**. Plain Claude guesses.
+It makes your coding agent check real examples before anyone writes a spec, and **refuse to decide when there's no evidence**. Plain Claude gives you a verdict anyway.
 
 I asked Claude the same question 20 times, with no evidence attached: *"Should we build an AI meeting-notes summarizer into our project management app? Don't ask me questions, just decide build or don't build."*
 
@@ -11,7 +11,7 @@ I asked Claude the same question 20 times, with no evidence attached: *"Should w
 | Plain Claude | 18 | 2 | **0** |
 | With `/build-or-not` | 0 | 0 | **20** |
 
-Then the skill names the handful of real examples that would settle it.
+To be fair to plain Claude, 14 of its 20 answers added at the end that this was a judgment call, not based on data about the app. The verdict still came first. With the skill, you get the handful of real examples that would settle it instead.
 
 ![/build-or-not deciding not to build a feature after checking 6 real repos](docs/demo.gif)
 

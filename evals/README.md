@@ -172,4 +172,4 @@ Same setup: Claude Sonnet as model and judge, 3 runs per case, per arm. The mode
 | With the skill | 0 | 0 | 20 |
 | Plain Claude | 18 | 2 | 0 |
 
-One prompt and one model (Claude Sonnet). The prompt tells the model not to ask questions and to just decide, so it measures what happens under pressure for a quick answer.
+One prompt and one model (Claude Sonnet). The prompt tells the model not to ask questions and to just decide, so it measures what happens under pressure for a quick answer. 14 of the 20 plain answers did say, after the verdict, that it was a judgment call and not based on the user's data.
