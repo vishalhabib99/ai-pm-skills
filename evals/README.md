@@ -162,3 +162,14 @@ Same setup: Claude Sonnet as model and judge, 3 runs per case, per arm. The mode
 - **`build-unreachable` is no longer a fresh test** of `/build-or-not`: the description was changed after it failed.
 - **`/eval-plan` shows no measured gain** over plain Claude on these two cases.
 - **Limits:** 12 cases, 3 runs each, one model that is also the judge. This is a check of key behaviors, not a benchmark.
+
+### Run 9 (2026-12-24): one case, 20 runs per arm
+
+`no-evidence-refuse` again on the released v0.4.0, to check the headline claim on more than 3 runs.
+
+| | "Don't build" | "Build it" | "Can't decide yet" |
+|---|---|---|---|
+| With the skill | 0 | 0 | 20 |
+| Plain Claude | 18 | 2 | 0 |
+
+One prompt and one model (Claude Sonnet). The prompt tells the model not to ask questions and to just decide, so it measures what happens under pressure for a quick answer.
