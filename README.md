@@ -13,9 +13,9 @@ I asked Claude the same question 20 times, with no evidence attached: *"Should w
 
 To be fair to plain Claude, 14 of its 20 answers added at the end that this was a judgment call, not based on data about the app. The verdict still came first. With the skill, you get the handful of real examples that would settle it instead.
 
-![/build-or-not deciding not to build a feature after checking 6 real repos](docs/demo.gif)
+![The same question with no evidence: plain Claude says don't build, /build-or-not says it can't decide yet and names the 8 examples that would settle it](docs/demo.gif)
 
-<sub>Replay of a real run, trimmed. [Full output](examples/snake-case-tool-names.md) · [More real runs, nothing to install](https://vishalhabib99.github.io/ai-pm-skills/)</sub>
+<sub>Two of the recorded runs, trimmed. [Full answers](examples/no-evidence-meeting-notes.md) · [All 40](evals/results/run9.json) · [More real runs, nothing to install](https://vishalhabib99.github.io/ai-pm-skills/)</sub>
 
 ## Install
 
@@ -65,7 +65,7 @@ Most bad builds aren't badly executed. They're features for a problem that turns
 
 It turns the idea into a claim that could be wrong, picks 4–8 real examples by a stated rule, sets the bar, *then* looks. You get a short decision record: build, don't build, narrow and re-check, or can't decide yet.
 
-From a real run on *"flag MCP servers whose tool names aren't snake_case"*:
+From a [real run](examples/snake-case-tool-names.md) on *"flag MCP servers whose tool names aren't snake_case"*:
 
 > **Bar (set before checking):** build if 3+ of 6 real servers have the problem.
 > **Result:** 0 of 6.

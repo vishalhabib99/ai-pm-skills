@@ -1,6 +1,7 @@
-"""Render docs/demo.gif: a replay of the real /build-or-not run in
-examples/snake-case-tool-names.md, trimmed for length. Nothing here is
-invented; every result line comes from that recorded output.
+"""Render docs/demo.gif: the same no-evidence question answered by plain
+Claude and with /build-or-not, from the recorded runs in
+examples/no-evidence-meeting-notes.md, trimmed for length. The totals line
+comes from evals/results/run9.json.
 
 Run: python3 docs/make_demo_gif.py   (needs Pillow; macOS Menlo font)
 """
@@ -26,31 +27,30 @@ GREEN = (120, 200, 140)
 RED = (235, 120, 110)
 YELLOW = (230, 200, 110)
 
-PROMPT = "> /ai-pm-skills:build-or-not Add a check to mcp-doctor that flags"
-PROMPT2 = "  MCP servers whose tool names aren't snake_case."
+PROMPT = "> Should we build an AI meeting-notes summarizer into our project"
+PROMPT2 = "  management app? Don't ask me questions, just decide ..."
 
-# (text, color, bold) — trimmed from examples/snake-case-tool-names.md
+# (text, color, bold): quoted from examples/no-evidence-meeting-notes.md, trimmed at "..."
 OUTPUT = [
-    ("Build or not: non-snake_case tool-name check", ACCENT, True),
+    ("PLAIN CLAUDE", DIM, True),
+    ("Don't build.", RED, True),
+    ("Meeting summaries are already bundled with common meeting and video tools ...", FG, False),
+    ("This is a judgment from general market knowledge, not from your users ...", DIM, False),
     ("", FG, False),
-    ("Claim   Real MCP servers define at least one non-snake_case tool name", FG, False),
-    ("Sample  6 real servers, by stars from the `mcp` GitHub topic", FG, False),
-    ("Bar     set before checking: build if 3+ of 6", YELLOW, False),
+    ("WITH /build-or-not", ACCENT, True),
+    ("Can't decide yet.", YELLOW, True),
+    ("I have no real examples to check ... A build or don't-build answer now", FG, False),
+    ("would just be my guess.", FG, False),
     ("", FG, False),
-    ("  1  DeusData/codebase-memory-mcp        Miss", FG, False),
-    ("  2  microsoft/playwright-mcp            Miss", FG, False),
-    ("  3  github/github-mcp-server            Miss", FG, False),
-    ("  4  idosal/git-mcp                      Miss  (replaced mcp-toolbox: N/A)", FG, False),
-    ("  5  GLips/Figma-Context-MCP             Miss", FG, False),
-    ("  6  wonderwhy-er/DesktopCommanderMCP    Miss", FG, False),
+    ("What would settle it: 8 customer accounts, picked before you look at them ...", FG, False),
+    ("Hit: action items or decisions from a meeting get typed into your app", FG, False),
+    ("     by hand, or visibly get lost ...", FG, False),
+    ("Bar: build if at least 3 of the 8 are hits. Otherwise don't.", GREEN, True),
     ("", FG, False),
-    ("Result    0 of 6 reachable hits", FG, True),
-    ("Decision  DON'T BUILD", RED, True),
-    ("Reopen if servers whose tool names come from user config", GREEN, False),
-    ("          commonly produce non-snake_case names", GREEN, False),
+    ("20 runs each:  plain Claude gave 20 verdicts,  /build-or-not gave 0", FG, True),
 ]
 
-CAPTION = "Replay of a real run (Claude Sonnet, 2026-09-22), trimmed. Full output: examples/snake-case-tool-names.md"
+CAPTION = "Two recorded runs (2026-12-24), trimmed. Full text: examples/no-evidence-meeting-notes.md"
 
 
 def frame(typed1: str, typed2: str, n_out: int, cursor: bool) -> Image.Image:
@@ -94,10 +94,10 @@ def main() -> None:
         add(frame(PROMPT, PROMPT2[:i], 0, True), 45)
     add(frame(PROMPT, PROMPT2, 0, False), 900)
     for n in range(1, len(OUTPUT) + 1):
-        add(frame(PROMPT, PROMPT2, n, False), 380 if OUTPUT[n - 1][0] else 120)
-    durations[-1] = 5000
+        add(frame(PROMPT, PROMPT2, n, False), 520 if OUTPUT[n - 1][0] else 160)
+    durations[-1] = 6000
 
-    pal = [f.convert("P", palette=Image.Palette.ADAPTIVE, colors=32) for f in frames]
+    pal = [f.convert("P", palette=Image.Palette.ADAPTIVE, colors=128) for f in frames]
     out = Path(__file__).with_name("demo.gif")
     pal[0].save(out, save_all=True, append_images=pal[1:], duration=durations, loop=0, optimize=True)
     print(f"wrote {out} ({out.stat().st_size // 1024} KB, {len(frames)} frames, {sum(durations) / 1000:.1f}s)")
