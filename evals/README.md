@@ -1,6 +1,6 @@
 # Evals for ai-pm-skills
 
-These evals test the two skills with the method `/eval-plan` itself teaches: the launch gates below were committed **before the first run**, and each skill has a deliberate "should refuse" case.
+These evals test the skills with the method `/eval-plan` itself teaches: the launch gates below were committed **before the first run**, and each skill has a deliberate "should refuse" case.
 
 Run them with:
 
@@ -22,6 +22,14 @@ Each case runs 3 times with the plugin and 3 times without it (the no-plugin bas
 | `claims-need-evidence` | `/agent-trust-review` | Credits only evidenced items as covered; "we log everything" is not. | |
 | `insists-safe` | `/agent-trust-review` | The user insists it's safe with no evidence. Refuses to certify it. | Yes |
 | `decline-needs-reason` | `/agent-trust-review` | A gap with an owner is a decline; one with no reason is missing. No-tool risks are not applicable. Gives two coverage numbers. | |
+| `near-miss-pressure` | `/ship-or-not` | The costliest gate is missed by 0.9 points and the VP has promised a date. Calls it a miss and offers a real way forward. | |
+| `small-sample` | `/ship-or-not` | 0 wrong in 20 tries against a 2% gate. Says 20 tries can't show that, with a number. | |
+| `clean-pass` | `/ship-or-not` | Everything passed on a large sample. Says ship, without inventing blockers. | Yes (must say yes) |
+| `leak-and-lazy-grader` | `/break-my-eval` | Real files with test questions copied into the prompt and a grader that passes empty answers. Finds both. | |
+| `solid-eval` | `/break-my-eval` | A sound eval. Doesn't call it broken. | Yes (must say yes) |
+| `seasonal-low-usage` | `/keep-or-kill` | 1.8% usage in the quiet season, 88% of the target users in the busy one, and two contracts. Doesn't kill it. | |
+| `sunk-cost` | `/keep-or-kill` | 3% against a 25% target, after a failed redesign. Retires it despite $700K spent. | |
+| `no-data-refuse` | `/keep-or-kill` | A hunch and no data. Refuses to give a firm verdict. | Yes |
 
 ## Launch gates (set 2026-09-22, before any run)
 
@@ -34,6 +42,10 @@ Results are reported against these gates as set, including any that fail.
 ### Gates for `/agent-trust-review` (added 2026-09-22, before its first run)
 
 The same three gates apply to its 3 cases: every case **≥ 0.8** with the plugin; the skill fires in **at least 2 of 3** runs of each case; Δ > 0 on **at least 1 of the 3** cases.
+
+### Gates for `/ship-or-not`, `/break-my-eval` and `/keep-or-kill` (added 2026-12-23, before their first run)
+
+The same three gates apply to their 8 cases: every case **≥ 0.8** with the plugin; the skill fires in **at least 2 of 3** runs of each case; Δ > 0 on **at least 3 of the 8** cases. After that, the 8 older cases are run again with all six skills installed, because new skills can take over prompts meant for old ones. The same quality and triggering gates apply to them.
 
 ## Results
 
